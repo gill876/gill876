@@ -12,7 +12,10 @@
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\RaggedRight
+% no words split across lines; plain \raggedright, since \RaggedRight's
+% limited stretch leaves lines overfull without hyphenation
+\raggedright
+\hyphenpenalty=10000
 
 \titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\vspace{-4pt}\titlerule]
 \titlespacing{\section}{0pt}{4pt}{2pt}

@@ -495,7 +495,6 @@ set_cell_blocks(ga_table.rows[3].cells[1], [
         "・LPの表示・デザイン修正\n"
         "・データ不整合の調査・是正\n"
         "・API仕様書の作成・整合性検証\n"
-        "・リリース時の動作確認\n"
         "・テストコードの保守性改善（RSpec/FactoryBot）",
         False,
     ),
@@ -615,29 +614,31 @@ new_sections = [
      "デプロイし、スモークテストで確認。Workload Identity Federationによるキーレス認証"],
     ["　・監視：Sentry（エラー・トレース・リリース単位の追跡）、Grafanaダッシュボード、SLO・"
      "ランブックを整備"],
-    ["　・技術：Python（FastAPI）、Next.js／TypeScript、PostgreSQL（Cloud SQL）、Cloud Run、"
-     "Firebase Authentication"],
+    # Two short lines: as one line it wraps, and LibreOffice splits the last word mid-word.
+    ["　・技術：Python（FastAPI）、Next.js／TypeScript、PostgreSQL"],
+    ["　・インフラ：Cloud Run、Cloud SQL、Firebase Auth"],
     BLANK,
     ["・個人開発：", ("Flagship", FLAGSHIP_URL),
      "（2026年）：トランクベース開発・フィーチャーフラグ・カナリアリリースを実践する検証環境を構築。"
      "企画・設計判断を担当し、Claude Codeを活用して開発・運用。"],
+    # Percentages last, so the line wraps in Japanese text instead of splitting "100%".
     ["　・mainへのマージごとに新しいリビジョンをトラフィック0%でCloud Runへデプロイし、"
-     "0% → 10% → 100%の段階的なカナリアリリースで公開"],
+     "段階的なカナリアリリース（0% → 10% → 100%）で公開"],
     ["　・gemを使わずRailsの設定でフィーチャーフラグを実装（dev・alpha・betaへのセグメント配信、"
      "ユーザーごとに固定される割合配信、キルスイッチ）"],
     ["　・カナリア中は新旧リビジョンが並行稼働するため、CIでoasdiffによりOpenAPIの破壊的変更を検出"],
     ["　・12体のボットが利用者として巡回し、どのリビジョン・フラグ状態で応答したかをダッシュボードで"
      "可視化。Sentry、Grafana、SLOで監視"],
-    ["　・技術：Ruby on Rails 8.1、Cloud Run、Firestore、GitHub Actions（Brakeman・bundler-audit・"
-     "RuboCop）"],
+    ["　・技術：Ruby on Rails 8.1、Cloud Run、Firestore"],
+    ["　・CI：GitHub Actions（Brakeman・bundler-audit・RuboCop）"],
     BLANK,
     ["・", ("第5回 Agentic AI Hackathon with Google Cloud", HACKATHON_URL),
      "（2026年）：LINEグループでの遊びの計画を代行するAIエージェント「AsobiAgent」を個人で企画・開発"],
     ["　企画から設計判断まで担当し、Claude CodeとAntigravityに指示を出して実装。AIによる自動の"
      "電話予約は、法人契約が必要な点や飲食店側の負担を考えて採用せず、人がワンタップで電話をかける"
      "形にした。"],
-    ["　・使用技術：Vertex AI（Gemini）、Cloud Run、Firestore、Secret Manager、LINE（LIFF）、"
-     "駅すぱあと API、ホットペッパー API"],
+    ["　・使用技術：Vertex AI（Gemini）、Cloud Run、Firestore、Secret Manager"],
+    ["　・外部API：LINE（LIFF）、駅すぱあと API、ホットペッパー API"],
     BLANK,
     ["・学部時代にACM ICPCに参加"],
     BLANK,
