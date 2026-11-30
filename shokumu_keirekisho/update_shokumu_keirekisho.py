@@ -228,9 +228,9 @@ for r in p7_runs[1:]:
 p8_runs = P[8].runs
 p8_runs[0].text = (
     "入社後、Ruby on Railsを用いた社内向けWebアプリケーションの設計・開発を担当しました。"
-    "2026年5月からは不動産投資サービス「RENOSY」のバックエンドを担当するチームに所属し、本番環境の"
-    "エラートリアージ、Claude CodeとSnowflakeを活用した調査の効率化、OpenAPI仕様書の整備、"
-    "テストコードの改善に従事しています。"
+    "2026年5月からは不動産投資サービス「RENOSY」の顧客向けサービスを担当するチームに所属し、本番環境の"
+    "エラートリアージ、Claude CodeとSnowflakeを活用した調査の効率化、依存ライブラリ更新の検証、"
+    "OpenAPI仕様書の整備、テストコードの改善に従事しています。"
 )
 for r in p8_runs[1:]:
     r.text = ""
@@ -471,23 +471,28 @@ set_cell_blocks(ga_table.rows[1].cells[3], [
     (f"【役割】\nメンバー\n\n【プロジェクト規模】\nチーム：1名\n全体：{HEADCOUNT}名", False),
 ])
 
-# -- (b) RENOSY backend: rows 3-4 --
+# -- (b) RENOSY customer-facing services: rows 3-4 --
+# Product names (the app API, the asset service) are described by what they
+# do rather than named: outsiders don't know them, and they get renamed.
 set_period(
     ga_table.rows[3].cells[0],
     f"{BACKEND_TEAM_START[0]}年\n{BACKEND_TEAM_START[1]}月\n|\n現在\n（{tenure_since(*BACKEND_TEAM_START)}）",
 )
 set_cell_blocks(ga_table.rows[3].cells[1], [
-    ("■（RENOSYバックエンドの本番運用・API整備）", True),
+    ("■（RENOSY顧客向けサービスの本番運用・保守）", True),
     (
         "【プロジェクト概要】\n"
-        "株式会社GA technologiesが提供する不動産投資サービス「RENOSY」の、ユーザー向けアプリ"
-        "（iOS/Android・Web）を支えるバックエンドサーバー（社内外14サービス・5開発チームと連携）"
-        "における、本番・ステージング環境のエラートリアージ、OpenAPI仕様書の整備、テストコードの改善",
+        "不動産投資サービス「RENOSY」の顧客向けサービス2つ（iOS/Android・Webアプリを支えるバックエンド"
+        "〔社内外14サービス・5開発チームと連携〕、資産可視化サービスのフロントエンド・バックエンド）と、"
+        "不動産会社向け・個人向けのLP（静的ページ）2つの本番運用・保守",
         False,
     ),
     (
         "【担当フェーズ】\n"
         "・エラートリアージ（本番・ステージング環境）\n"
+        "・依存ライブラリの更新対応（Dependabot）\n"
+        "・外部からの脆弱性スキャンの影響調査\n"
+        "・LPの表示・デザイン修正\n"
         "・データ不整合の調査・是正\n"
         "・API仕様書の作成・整合性検証\n"
         "・リリース時の動作確認\n"
@@ -496,9 +501,10 @@ set_cell_blocks(ga_table.rows[3].cells[1], [
     ),
     (
         "【業務内容】\n"
-        "・Rollbar起点のエラートリアージ：\n"
+        "・Rollbar起点のエラートリアージ（バックエンド・資産可視化サービス・LP）：\n"
         "エラーの原因がドメインサービス・インフラ・アプリケーションのどこにあるかを切り分け、"
-        "CloudWatch（ECSのコンテナログ・メトリクス）、CloudTrail、Snowflakeのミラーを用いて調査。\n\n"
+        "CloudWatch（ECSのコンテナログ・メトリクス）とSnowflakeのミラーを用いて調査。LPでは、"
+        "ブラウザ側で挿入されたスクリプト由来のエラーと自社コードのエラーを切り分け。\n\n"
         "・エラー調査の効率化（自ら導入）：\n"
         "本番エラーの調査に1〜2日かかっていたため、チームで初めてSnowflake CLIをClaude Codeに"
         "連携し、調査時間を1時間以内に短縮。さらに調査手順をClaude Codeのスキルにまとめて社内の"
@@ -511,6 +517,11 @@ set_cell_blocks(ga_table.rows[3].cells[1], [
 ])
 set_cell_blocks(ga_table.rows[4].cells[1], [
     (
+        "・依存ライブラリ更新の検証をスキル化（自ら作成）：\n"
+        "Claude Codeのスキルとして、Dependabotの更新ごとに変更履歴とコードの使用箇所を突き合わせて"
+        "デグレの可能性を洗い出し、CIログの失敗確認、システムテスト、開発環境（ECS on Fargate）での"
+        "更新前後の画面比較・操作確認までを行う手順を作成。この検証で、日付選択のカレンダーで月を"
+        "切り替えられなくなるデグレを発見。\n\n"
         "・メモリ断片化の兆候への対応（自ら提案）：\n"
         "発生していた問題がメモリ断片化（フラグメンテーション）によるものかを、アプリのサイドカーで収集している"
         "Datadogのメモリメトリクスで確認。その兆候を踏まえ、原因を切り分けるためのツールの導入を自ら提案。\n\n"
@@ -521,8 +532,6 @@ set_cell_blocks(ga_table.rows[4].cells[1], [
         "プロバイダー／コンシューマー間でAPI仕様書が二重管理されている課題を解消する全社的な"
         "取り組みの一環として、担当バックエンドのAPI（全100以上のエンドポイント）のうち30以上について、"
         "実装と突合しながら仕様書を作成・修正。iOS/Androidを含む関係チームと調整。\n\n"
-        "・リリース時の確認フローの整備：\n"
-        "機能リリース時にモバイルとWebの両方で動作を確認するフローを整備。\n\n"
         "・テストコードの保守性向上：\n"
         "RSpecのfixturesをFactoryBotへ移行し、永続化を伴うcreateをbuildに置き換えることで、"
         "CIのテスト実行時間を短縮。",
@@ -541,12 +550,13 @@ set_cell_blocks(ga_table.rows[3].cells[2], [(
     "【言語】\nRuby\nShell Script\nHTML\nCSS\nJavaScript\n\n"
     "【フレームワーク】\nRuby on Rails\n\n"
     "【DB】\nPostgreSQL\nSnowflake（参照）\n\n"
-    "【インフラ・監視】\nAWS（ECS, CloudWatch, CloudTrail）\nRollbar\nDatadog\n\n"
-    "【ツール】\nRSpec\nFactoryBot\nDocker\nOpenAPI\nGit\nClaude Code\nSnowflake CLI",
+    # one service per line: the narrow column splits "ECS on Fargate, CloudWatch" mid-word
+    "【インフラ・監視】\nAmazon ECS\nAWS Fargate\nCloudWatch\nRollbar\nDatadog\n\n"
+    "【ツール】\nRSpec\nFactoryBot\nDocker\nOpenAPI\nGit\nDependabot\nClaude Code\nSnowflake CLI",
     False,
 )])
 set_cell_blocks(ga_table.rows[3].cells[3], [
-    (f"【役割】\nメンバー\n\n【プロジェクト規模】\nチーム：15名\n全体：{HEADCOUNT}名", False),
+    (f"【役割】\nメンバー\n\n【プロジェクト規模】\nチーム：20名\n全体：{HEADCOUNT}名", False),
 ])
 
 # The RENOSY backend content row otherwise starts with a single orphaned line (the

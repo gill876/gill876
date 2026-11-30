@@ -55,14 +55,20 @@ production. Works in Japanese with partner teams (JLPT N2).
 \section*{Experience}
 
 \role{App Engineer}{GA technologies Co., Ltd.}{2024/11 -- Present}{Roppongi Ichome, Tokyo, Japan}
-\textit{RENOSY backend team (2026/05 -- Present, team of 15)}
+\textit{RENOSY customer-facing services (2026/05 -- Present, team of 20)}
 \begin{itemize}
-  \item Triage production and staging errors from Rollbar alerts for the backend behind the
-    customer-facing apps (iOS, Android, web) of RENOSY, GA technologies' real-estate investment
-    service; the backend integrates with 14 internal and external services across 5 engineering
-    teams. Isolate whether the cause is a domain service, infrastructure, or the application, and
-    investigate through CloudWatch (ECS container logs and metrics), CloudTrail, and a Snowflake
-    mirror.
+  \item Triage production and staging errors from Rollbar alerts across RENOSY's customer-facing
+    services: the backend behind the iOS, Android, and web apps (integrating with 14 internal and
+    external services across 5 engineering teams), an asset-visualization service (frontend and
+    backend), and two static landing pages, where I also make visual changes. Isolate whether the
+    cause is a domain service, infrastructure, or the application, investigating through CloudWatch
+    (ECS container logs and metrics) and a Snowflake mirror; on the landing pages, separate errors
+    from browser-injected scripts from errors in our own code. Also assess whether external
+    vulnerability scans pose a real threat to the APIs.
+  \item Built a Claude Code skill for Dependabot updates that cross-references each changelog with
+    how our code uses the library, checks CI logs, runs system tests, and clicks through the screens
+    before and after the update on a development environment (Amazon ECS on AWS Fargate) to compare
+    them; it caught a date picker whose month arrows had stopped working.
   \item Cut error investigations from 1--2 days to under an hour by being the first on the team to
     connect the Snowflake CLI to Claude Code; packaged the investigation steps as a Claude Code skill
     and published it on the internal marketplace so anyone on the team can use it.
@@ -75,8 +81,8 @@ production. Works in Japanese with partner teams (JLPT N2).
   \item Wrote and corrected OpenAPI specs for 30+ of the backend's 100+ endpoints, checking each against
     the implementation, as part of a company-wide effort to end duplicated API docs between
     providers and consumers; coordinated with teams including iOS and Android.
-  \item Set up a release check that verifies new features on both mobile and web; migrated RSpec
-    fixtures to FactoryBot and replaced \texttt{create} with \texttt{build} to shorten CI runs.
+  \item Migrated RSpec fixtures to FactoryBot and replaced \texttt{create} with \texttt{build} to
+    shorten CI runs.
 \end{itemize}
 \textit{Internal learning \& work-management platform (2024/11 -- 2026/04, sole developer)}
 \begin{itemize}
@@ -188,7 +194,7 @@ MEXT (Monbukagakusho) Scholarship recipient, Japanese Embassy recommendation\\[0
 \section*{Skills}
 \textbf{Languages:} Ruby, Python, TypeScript, Java, JavaScript, SQL \\
 \textbf{Frameworks:} Ruby on Rails, FastAPI, Next.js, React, AngularJS, Flask \\
-\textbf{Cloud \& Data:} AWS (ECS, CloudWatch, CloudTrail), Google Cloud (Cloud Run, Cloud SQL,
+\textbf{Cloud \& Data:} AWS (ECS on Fargate, CloudWatch), Google Cloud (Cloud Run, Cloud SQL,
 Firestore), Docker, PostgreSQL, Snowflake \\
 \textbf{Observability \& CI:} Sentry, Grafana, Rollbar, GitHub Actions \\
 \textbf{Practices/Tools:} RSpec, FactoryBot, TDD, OpenAPI, Claude Code, trunk-based development,
