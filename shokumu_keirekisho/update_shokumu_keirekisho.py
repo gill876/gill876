@@ -708,6 +708,19 @@ assert artuvic_env[18].text == "【ツール】"
 artuvic_env[18]._p.addnext(copy.deepcopy(artuvic_env[16]._p))
 artuvic_env[16].runs[0].text = "MySQL"
 
+# 取得資格等: English goes in the empty second row, formatted like the N2 line.
+quals = d.tables[3]
+assert quals.rows[0].cells[1].text == "日本語能力試験 N2　合格"
+assert quals.rows[1].cells[1].text == ""
+n2 = quals.rows[0].cells[1].paragraphs[0]
+english = copy.deepcopy(n2._p)
+quals.rows[1].cells[1].paragraphs[0]._p.addnext(english)
+quals.rows[1].cells[1].paragraphs[0]._p.getparent().remove(quals.rows[1].cells[1].paragraphs[0]._p)
+runs = Paragraph(english, n2._parent).runs
+runs[0].text = "英語：ネイティブ"
+for r in runs[1:]:
+    r._r.getparent().remove(r._r)
+
 # ---- 8. start 開発経歴 on a new page with a real page break ----
 # The source pushes 開発経歴 to the next page with ~40 empty paragraphs after
 # the skills table. Once the table grew, those blanks spilled onto the next
